@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Tracking Report</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- jsPDF + html2canvas for PDF export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <!-- chart.js for charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/12.2.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore-compat.js"></script>
+
+  <script>
+    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyC7n6QJNa3GVxDEqszjygUKtVzUbQbplRc",
+  authDomain: "studenttrackingreport-5ac8b.firebaseapp.com",
+  projectId: "studenttrackingreport-5ac8b",
+  storageBucket: "studenttrackingreport-5ac8b.firebasestorage.app",
+  messagingSenderId: "724135978677",
+  appId: "1:724135978677:web:dedde450dd62d820dd80fc",
+  measurementId: "G-9LMJB47JX0"
+};
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+  </script>
+</head>
+<body class="bg-gray-100 text-gray-800">
+  <div class="container mx-auto p-6">
+    <h1 class="text-3xl font-bold mb-6 text-center">Student Tracking Report</h1>
+
+    <!-- Add Student -->
+    <div class="bg-white shadow-md rounded-lg p-4 mb-6">
+      <h2 class="text-xl font-semibold mb-4">Add Student</h2>
+      <form id="studentForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block mb-1">Student Name</label>
+          <input type="text" id="studentName" class="w-full border rounded p-2" required>
+        </div>
+        <div>
+          <label class="block mb-1">Course</label>
+          <input type="text" id="course" class="w-full border rounded p-2" required>
+        </div>
+        <div class="md:col-span-2 flex gap-2 items-center">
+          <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">Add Student</button>
+          <button type="button" id="clearStorage" class="bg-red-500 text-white px-3 py-2 rounded">Clear All</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Search -->
+    <div class="flex mb-6">
+      <input id="searchInput" type="text" placeholder="Search by name..." class="border p-2 rounded flex-1">
+    </div>
+
+    <!-- List View -->
+    <div id="studentsList" class="space-y-6"></div>
+
+    <!-- Detail View -->
+    <div id="studentDetail" class="hidden"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

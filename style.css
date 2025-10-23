@@ -1,0 +1,19 @@
+body { font-family: system-ui, sans-serif; }
+button { transition: 0.15s; }
+button:hover { opacity: 0.9; }
+
+#searchInput { min-width: 200px; }
+
+.course-body { transition: max-height 0.18s ease; }
+.course-section header { user-select: none; }
+
+#gradeChartContainer {
+  border: 1px solid #e5e7eb;
+  min-height: 320px;
+}
+
+.grade-chart-canvas {
+  width: 100% !important;
+  height: 320px !important;
+  display: block;
+}
